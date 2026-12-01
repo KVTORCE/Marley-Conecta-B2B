@@ -2035,7 +2035,7 @@ dialog::backdrop {
   object-fit: contain;
   flex-shrink: 0;
 }
-[data-tema="oscuro"] :is(.brand-logo, .mobile-brand-logo, .login-logo) {
+[data-tema="oscuro"] :is(.brand-logo, .app-brand-logo, .mobile-brand-logo, .login-logo) {
   filter: brightness(0) invert(0.94);
 }
 .brand small {
@@ -2089,9 +2089,12 @@ dialog::backdrop {
   background: var(--surface);
   border: 1px solid var(--border);
 }
+.app-brand-logo,
+.mobile-brand-logo {
+  object-fit: contain;
+}
 .mobile-brand-logo {
   display: none;
-  object-fit: contain;
 }
 .login-logo {
   object-fit: contain;
@@ -2124,6 +2127,9 @@ dialog::backdrop {
   }
   .mobile-brand-logo {
     display: block;
+  }
+  .app-brand-logo,
+  .mobile-brand-logo {
     width: 40px;
     height: 40px;
   }

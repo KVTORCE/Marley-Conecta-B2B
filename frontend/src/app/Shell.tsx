@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { ChevronRight, LogOut } from "lucide-react";
+import { LogOut } from "lucide-react";
 import { useAuth, useSesion } from "../auth/AuthProvider";
 import { capaDe, nombrePerfil } from "../auth/perfiles";
 import { ConfirmDialog, PrimaryButton, SecondaryButton } from "../components/ui";
@@ -28,7 +28,6 @@ export function Shell({ ruta, children }: { ruta: string; children: ReactNode })
   const nav = navegacion[capa];
   const inicioAlias = capa === "cliente" ? "/reposicion" : capa === "comercial" ? "/hoy" : null;
   const rutaMenu = inicioAlias && activa(inicioAlias, ruta) ? "/" : ruta;
-  const actual = nav.find(([destino]) => activa(destino, rutaMenu))?.[1];
 
   return (
     <>
@@ -43,10 +42,6 @@ export function Shell({ ruta, children }: { ruta: string; children: ReactNode })
         Saltar al contenido
       </a>
       <aside className="sidebar">
-        <div className="brand">
-          <img className="brand-logo" src="./marley-coffee-logo.webp" alt="Marley Coffee" width="100" height="100" />
-          <small>CONECTA</small>
-        </div>
         <div className="nav-caption">{leyendaCapa[capa]}</div>
         <nav aria-label="Navegación principal">
           {nav.map(([destino, etiqueta, Icono]) => (
@@ -74,11 +69,7 @@ export function Shell({ ruta, children }: { ruta: string; children: ReactNode })
       </aside>
       <div className="workspace">
         <header className="app-header">
-          <img className="mobile-brand-logo" src="./marley-coffee-logo.webp" alt="Marley Coffee" width="44" height="44" />
-          <div className="breadcrumb">
-            Marley Conecta <ChevronRight size={14} />
-            <b>{actual ?? sesion.organizacionNombre}</b>
-          </div>
+          <img className="app-brand-logo" src="./marley-coffee-logo.webp" alt="Marley Coffee" width="44" height="44" />
           <div className="header-actions">
             <BotonTema />
             <Campana />
