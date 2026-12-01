@@ -13,8 +13,8 @@ import { ErrorCarga, NoEncontrado } from "../errores/Errores";
 
 const tonoEstado: Record<EstadoPedido, string> = {
   recibido: "info",
-  en_preparacion: "warning",
-  en_reparto: "warning",
+  en_preparacion: "info",
+  en_reparto: "info",
   entregado: "success",
 };
 

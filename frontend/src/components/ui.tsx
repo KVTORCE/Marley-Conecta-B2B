@@ -8,6 +8,11 @@ import {
   ArrowUpRight,
   Check,
   ChevronRight,
+  CircleCheck,
+  CircleDot,
+  Info,
+  OctagonAlert,
+  TriangleAlert,
   Coffee,
   Search,
   X,
@@ -26,6 +31,14 @@ export const SecondaryButton = (
 ) => (
   <button {...props} className={`button secondary ${props.className ?? ""}`} />
 );
+const iconosEstado = {
+  neutral: CircleDot,
+  info: Info,
+  success: CircleCheck,
+  warning: TriangleAlert,
+  danger: OctagonAlert,
+};
+
 export function StatusChip({
   children,
   tone = "neutral",
@@ -33,9 +46,10 @@ export function StatusChip({
   children: ReactNode;
   tone?: string;
 }) {
+  const Icono = iconosEstado[tone as keyof typeof iconosEstado] ?? CircleDot;
   return (
     <span className={`chip ${tone}`}>
-      <span className="dot" />
+      <Icono size={14} aria-hidden="true" />
       {children}
     </span>
   );
@@ -76,7 +90,7 @@ export function PageHeading({
         <h1>{title}</h1>
         {description && <p>{description}</p>}
       </div>
-      <div className="actions">{children}</div>
+      {children && <div className="actions">{children}</div>}
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import { useState, type FormEvent, type ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
+import { BotonTema } from "../../app/tema";
 import { useAuth, type Motivo } from "../../auth/AuthProvider";
 import { mensajeDeError } from "../../auth/perfiles";
 import { PrimaryButton } from "../../components/ui";
@@ -9,28 +10,18 @@ import { supabase, URL_APP } from "../../lib/supabase";
 function Marco({ titulo, bajada, children }: { titulo: string; bajada?: string; children: ReactNode }) {
   return (
     <main className="login">
+      <BotonTema className="login-tema" />
       <section className="login-story">
         <div className="brand">
           <img className="brand-logo" src="./marley-coffee-logo.webp" alt="Marley Coffee" width="100" height="100" />
           <small>CONECTA</small>
         </div>
         <div>
-          <span className="eyebrow">ONE LOVE. ONE TEAM.</span>
-          <h1>
-            Más cerca.
-            <br />
-            Cada día.
-          </h1>
-          <p>
-            Tu café, tus puntos y tu equipo,
-            <br />
-            conectados con Marley Coffee.
-          </p>
+          <p className="login-lema">Que el café siga</p>
+          <p>Tu café, tus puntos y tu equipo en un solo lugar.</p>
         </div>
-        <small>MARLEY COFFEE · CONECTA</small>
       </section>
       <section className="login-form">
-        <img className="login-logo" src="./marley-coffee-logo.webp" alt="Marley Coffee" width="112" height="112" />
         <h1>{titulo}</h1>
         {bajada && <p>{bajada}</p>}
         {children}

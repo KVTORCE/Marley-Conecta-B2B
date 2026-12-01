@@ -1,0 +1,69 @@
+@font-face {
+  font-family: "Festivo Wood";
+  src: local("Festivo LC Wood"), url("/fonts/FestivoWood.otf") format("opentype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "GT Pressura Mono";
+  src: local("GT Pressura Mono Bold"), local("GTPressuraMono-Bold");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --canvas: #f7efe4;
+  --surface: #fffbf5;
+  --surface-soft: #efe5d8;
+  --surface-hover: #ece1d3;
+  --ink: #25221f;
+  --muted: #63574d;
+  --border: #d8cbbd;
+  --control-border: #88796c;
+  --action: #2a2622;
+  --action-hover: #433a32;
+  --on-action: #fff6ea;
+  --focus: #66513f;
+
+  --success: #285338;
+  --success-bg: #e6f0df;
+  --warning: #684800;
+  --warning-bg: #fff0c6;
+  --danger: #8d1933;
+  --danger-bg: #fce7eb;
+  --info: #294b65;
+  --info-bg: #e7eff6;
+
+  --firma-marley: linear-gradient(90deg, #5c7c2b 0 33.33%, #f6b600 33.33% 66.66%, #dc0038 66.66%);
+  --mono: "GT Pressura Mono", ui-monospace, monospace;
+  --display: "Festivo Wood", "Avenir Next Condensed", "Arial Narrow", "Roboto Condensed", Inter, system-ui, sans-serif;
+}
+
+:root[data-tema="oscuro"] {
+  color-scheme: dark;
+  --canvas: #20201f;
+  --surface: #292825;
+  --surface-soft: #33302c;
+  --surface-hover: #3d3934;
+  --ink: #f8efe4;
+  --muted: #c8baac;
+  --border: #4e4841;
+  --control-border: #928575;
+  --action: #f4e7d6;
+  --action-hover: #fff5e9;
+  --on-action: #28231f;
+  --focus: #e9d6bd;
+
+  --success: #b9e0ad;
+  --success-bg: #2a3b2b;
+  --warning: #f5d795;
+  --warning-bg: #44351c;
+  --danger: #ffc3cf;
+  --danger-bg: #4a2731;
+  --info: #c0dcf1;
+  --info-bg: #293b4a;
+}

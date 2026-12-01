@@ -4,6 +4,7 @@ import { useAuth, useSesion } from "../auth/AuthProvider";
 import { capaDe, nombrePerfil } from "../auth/perfiles";
 import { ConfirmDialog, PrimaryButton, SecondaryButton } from "../components/ui";
 import { navegacion } from "./rutas";
+import { BotonTema } from "./tema";
 import { Campana } from "../features/notificaciones/Notificaciones";
 
 const iniciales = (nombre: string) =>
@@ -25,7 +26,9 @@ export function Shell({ ruta, children }: { ruta: string; children: ReactNode })
   const [confirmar, setConfirmar] = useState(false);
   const capa = capaDe[sesion.perfil];
   const nav = navegacion[capa];
-  const actual = nav.find(([destino]) => destino !== "/" && activa(destino, ruta))?.[1];
+  const inicioAlias = capa === "cliente" ? "/reposicion" : capa === "comercial" ? "/hoy" : null;
+  const rutaMenu = inicioAlias && activa(inicioAlias, ruta) ? "/" : ruta;
+  const actual = nav.find(([destino]) => activa(destino, rutaMenu))?.[1];
 
   return (
     <>
@@ -47,7 +50,7 @@ export function Shell({ ruta, children }: { ruta: string; children: ReactNode })
         <div className="nav-caption">{leyendaCapa[capa]}</div>
         <nav aria-label="Navegación principal">
           {nav.map(([destino, etiqueta, Icono]) => (
-            <a key={destino} href={`#${destino}`} className={activa(destino, ruta) ? "active" : ""}>
+            <a key={destino} href={`#${destino}`} className={activa(destino, rutaMenu) ? "active" : ""} aria-current={activa(destino, rutaMenu) ? "page" : undefined}>
               <Icono size={19} />
               {etiqueta}
             </a>
@@ -74,9 +77,10 @@ export function Shell({ ruta, children }: { ruta: string; children: ReactNode })
           <img className="mobile-brand-logo" src="./marley-coffee-logo.webp" alt="Marley Coffee" width="44" height="44" />
           <div className="breadcrumb">
             Marley Conecta <ChevronRight size={14} />
-            <b>{actual ?? (ruta === "/" ? nav[0][1] : sesion.organizacionNombre)}</b>
+            <b>{actual ?? sesion.organizacionNombre}</b>
           </div>
           <div className="header-actions">
+            <BotonTema />
             <Campana />
             <a href="#/perfil" className="avatar small-avatar" aria-label="Mi perfil">
               {iniciales(sesion.nombre)}
@@ -85,16 +89,11 @@ export function Shell({ ruta, children }: { ruta: string; children: ReactNode })
         </header>
         <main id="main-content" className="content" tabIndex={-1}>
           {children}
-          <footer>
-            <span>
-              MARLEY COFFEE <span className="gold">/</span> Cultivamos relaciones.
-            </span>
-          </footer>
         </main>
       </div>
       <nav className="bottom-nav" aria-label="Navegación móvil">
         {nav.map(([destino, etiqueta, Icono]) => (
-          <a key={destino} href={`#${destino}`} className={activa(destino, ruta) ? "active" : ""}>
+          <a key={destino} href={`#${destino}`} className={activa(destino, rutaMenu) ? "active" : ""} aria-current={activa(destino, rutaMenu) ? "page" : undefined}>
             <Icono size={21} />
             <span>{etiqueta}</span>
           </a>

@@ -27,7 +27,7 @@ function useSaldosYAlertas() {
 
 function Semaforo({ saldo, alerta }: { saldo: SaldoVista; alerta?: AlertaMin }) {
   if (alerta) return <ChipAlerta estado={alerta.estado} severidad={alerta.severidad} />;
-  if (saldo.cobertura_dias === null) return <StatusChip tone="success">Sin riesgo</StatusChip>;
+  if (saldo.cobertura_dias === null) return <StatusChip>Sin proyección</StatusChip>;
   return <StatusChip tone="success">Al día</StatusChip>;
 }
 
